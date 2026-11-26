@@ -63,7 +63,8 @@ public class GradeReport {
                 } else {
                     BigDecimal raw = (BigDecimal) row.get("raw_points");
                     BigDecimal max = (BigDecimal) row.get("max_points");
-                    BigDecimal grade = raw.multiply(new BigDecimal("20")).divide(max, 1, RoundingMode.HALF_UP);
+                    double finalGrade = GradeCalculator.calculate(raw.doubleValue(), max.doubleValue(), deadline, submittedAt);
+                    BigDecimal grade = BigDecimal.valueOf(finalGrade);
                     line.put("status", "CORRIGÉ");
                     line.put("grade", grade);
                     line.put("feedback", row.get("feedback"));

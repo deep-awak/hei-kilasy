@@ -99,7 +99,7 @@ public class SubmissionController {
             double raw = ((BigDecimal) row.get("raw_points")).doubleValue();
             double max = ((BigDecimal) row.get("max_points")).doubleValue();
             result.put("rawPoints", raw);
-            result.put("grade", Math.round(raw / max * 20 * 10) / 10.0);
+            result.put("grade", GradeCalculator.calculate(raw, max, deadline, submittedAt));
             result.put("feedback", row.get("feedback"));
         }
         return ResponseEntity.ok(result);
@@ -131,11 +131,11 @@ public class SubmissionController {
                 points, feedback, id);
 
         // grade out of 20
-        double grade = Math.round(points / max * 20 * 10) / 10.0;
 
         LocalDate deadline = ((java.sql.Date) row.get("deadline")).toLocalDate();
         LocalDateTime submittedAt = ((Timestamp) row.get("submitted_at")).toLocalDateTime();
         boolean late = submittedAt.toLocalDate().isAfter(deadline);
+        double grade = GradeCalculator.calculate(points, max, deadline, submittedAt);
 
         // notify the student by email
         String fullName = (String) row.get("full_name");

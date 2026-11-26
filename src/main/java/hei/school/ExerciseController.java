@@ -52,6 +52,10 @@ public class ExerciseController {
         return ResponseEntity.ok(found.get(0));
     }
 
+
+
+    // Creation d'exercice:
+    
     @PostMapping("/exercises")
     public ResponseEntity<?> create(@RequestBody Map<String, Object> body) {
         String title = (String) body.get("title");
